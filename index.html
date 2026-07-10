@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro primer año ❤</title>
+  <meta name="description" content="Un regalo hecho con amor: nuestro primer año juntos.">
+
+  <!-- Preview al compartir por WhatsApp / redes (og:image debe ser URL absoluta) -->
+  <meta property="og:title" content="Tengo algo para ti 💌">
+  <meta property="og:description" content="Ábrelo. Es nuestro año, contado con amor.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deymer6.github.io/aniversario/">
+  <meta property="og:image" content="https://deymer6.github.io/aniversario/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#e8829a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-tema="rosa" class="no-scroll">
+
+  <canvas id="ambiente" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. Sobre cerrado: clic para abrir -->
+    <section id="portada">
+      <p class="portada-para" id="portada-nombre">Para ti</p>
+      <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir la carta">
+        <div class="sobre-cuerpo"></div>
+        <div class="sobre-carta">1 año ❤</div>
+        <div class="sobre-frente"></div>
+        <div class="sobre-flap"><span class="sello">❤</span></div>
+      </div>
+      <p class="portada-pista">toca el sobre para abrir</p>
+    </section>
+
+    <!-- 2. Contador en vivo -->
+    <section id="contador" class="revelar">
+      <h1 id="titulo">Nuestro primer año</h1>
+      <div class="contador-grid">
+        <div class="celda"><span class="num" id="dias">0</span><span class="etiqueta">días</span></div>
+        <div class="celda"><span class="num" id="horas">00</span><span class="etiqueta">horas</span></div>
+        <div class="celda"><span class="num" id="minutos">00</span><span class="etiqueta">minutos</span></div>
+        <div class="celda"><span class="num" id="segundos">00</span><span class="etiqueta">segundos</span></div>
+      </div>
+      <p class="contador-desde" id="desde"></p>
+    </section>
+
+    <!-- 3. Carta con efecto máquina de escribir -->
+    <section id="carta" class="revelar">
+      <h2>Una carta para ti</h2>
+      <div class="papel" id="carta-texto" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Galería de polaroids -->
+    <section id="galeria" class="revelar">
+      <h2>Momentos</h2>
+      <div class="polaroids" id="polaroids"></div>
+    </section>
+
+    <!-- 5. Timeline de hitos -->
+    <section id="timeline" class="revelar">
+      <h2>Nuestro año</h2>
+      <ol class="linea" id="hitos"></ol>
+    </section>
+
+    <!-- 6. Cierre + confeti -->
+    <section id="final" class="revelar">
+      <div class="corazon-final" aria-hidden="true">❤</div>
+      <p class="final-mensaje" id="final-mensaje"></p>
+      <p class="final-firma" id="final-firma"></p>
+      <a class="btn-crear" href="crear.html">💌 Crea el tuyo y compártelo</a>
+    </section>
+  </main>
+
+  <canvas id="confeti"></canvas>
+  <div id="reproductor"></div>
+
+  <script src="js/codec.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/contador.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/ambiente.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

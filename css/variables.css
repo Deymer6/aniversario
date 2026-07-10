@@ -1,0 +1,62 @@
+/* Paleta y tipografías. Cambiar de tema = cambiar data-tema en <body>
+   (o elegirlo en crear.html). Temas: rosa | dorado | noche */
+
+:root,
+[data-tema="rosa"] {
+  --primario: #e8829a;
+  --primario-oscuro: #c95f77;
+  --primario-suave: #f6c6d2;
+  --fondo: #fff5f7;
+  --superficie: #ffffff;
+  --texto: #3d2b31;
+  --texto-suave: #8a7078;
+  --sombra: 0 10px 30px rgba(61, 43, 49, 0.12);
+
+  /* luces de color del fondo (blobs animados) */
+  --blob1: rgba(244, 163, 187, 0.55);
+  --blob2: rgba(255, 214, 224, 0.55);
+  --blob3: rgba(216, 180, 254, 0.34);
+  --blob4: rgba(255, 226, 197, 0.45);
+  --lineas: rgba(232, 130, 154, 0.16);
+  --cinta: rgba(246, 198, 210, 0.65);
+
+  --fuente-titulo: "Playfair Display", Georgia, serif;
+  --fuente-cuerpo: "Inter", system-ui, -apple-system, sans-serif;
+  --fuente-mano: "Caveat", "Segoe Script", cursive;
+}
+
+[data-tema="dorado"] {
+  --primario: #c9a961;
+  --primario-oscuro: #a9883f;
+  --primario-suave: #e9d9b8;
+  --fondo: #faf6ee;
+  --superficie: #ffffff;
+  --texto: #3a3226;
+  --texto-suave: #857a64;
+  --sombra: 0 10px 30px rgba(58, 50, 38, 0.12);
+
+  --blob1: rgba(231, 209, 160, 0.6);
+  --blob2: rgba(255, 236, 200, 0.65);
+  --blob3: rgba(214, 184, 120, 0.35);
+  --blob4: rgba(240, 219, 190, 0.5);
+  --lineas: rgba(169, 136, 63, 0.15);
+  --cinta: rgba(233, 217, 184, 0.7);
+}
+
+[data-tema="noche"] {
+  --primario: #d4b26a;
+  --primario-oscuro: #a9883f;
+  --primario-suave: #57506b;
+  --fondo: #14121a;
+  --superficie: #211d2b;
+  --texto: #f0ece6;
+  --texto-suave: #a79fb0;
+  --sombra: 0 12px 34px rgba(0, 0, 0, 0.5);
+
+  --blob1: rgba(96, 66, 148, 0.4);
+  --blob2: rgba(42, 52, 110, 0.45);
+  --blob3: rgba(212, 178, 106, 0.14);
+  --blob4: rgba(146, 62, 105, 0.28);
+  --lineas: rgba(212, 178, 106, 0.16);
+  --cinta: rgba(87, 80, 107, 0.75);
+}

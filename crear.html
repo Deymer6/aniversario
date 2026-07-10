@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crea tu página de aniversario 💌</title>
+  <meta name="description" content="Crea tu propia página de aniversario y compártela con un enlace. Gratis, sin registro.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#e8829a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/crear.css">
+</head>
+<body data-tema="rosa">
+
+  <header class="cabecera">
+    <h1>Crea tu página de aniversario</h1>
+    <p>Rellena, genera tu enlace y compártelo. Nada se guarda en ningún servidor:
+       <strong>todo viaja dentro del enlace</strong>.</p>
+    <a class="enlace-suave" href="index.html">← Ver un ejemplo terminado</a>
+  </header>
+
+  <main class="tarjeta">
+    <form id="formulario" autocomplete="off">
+
+      <fieldset>
+        <legend>Lo básico</legend>
+        <label>¿Para quién es?
+          <input type="text" id="f-nombre" placeholder="Ana" required>
+        </label>
+        <label>Título
+          <input type="text" id="f-titulo" placeholder="Nuestro primer año">
+        </label>
+        <label>¿Cuándo empezó todo? (fecha y hora)
+          <input type="datetime-local" id="f-fecha" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>La carta</legend>
+        <label>Escribe un párrafo por línea. Se escribirá sola, letra a letra.
+          <textarea id="f-carta" rows="5" placeholder="Hace un año no sabía...&#10;Hoy no me imagino un día sin..."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fotos</legend>
+        <div class="aviso">
+          <strong>¿Cómo pongo mis fotos?</strong> Súbelas gratis (sin cuenta) a
+          <a href="https://postimages.org" target="_blank" rel="noopener">postimages.org</a>
+          y copia el <em>«Enlace directo»</em> de cada una. Pégalo aquí abajo.
+          Consejo: comprímelas antes en <a href="https://squoosh.app" target="_blank" rel="noopener">squoosh.app</a>
+          (~150 KB) para que cargue rápido en el móvil.
+        </div>
+        <div id="fotos-lista"></div>
+        <button type="button" class="btn-secundario" id="btn-foto">+ Añadir foto</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hitos del año</legend>
+        <div id="hitos-lista"></div>
+        <button type="button" class="btn-secundario" id="btn-hito">+ Añadir hito</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tema</legend>
+        <div class="temas">
+          <label class="tema-opcion">
+            <input type="radio" name="tema" value="rosa" checked>
+            <span class="muestra" style="--c1:#e8829a; --c2:#fff5f7"></span> Rosa
+          </label>
+          <label class="tema-opcion">
+            <input type="radio" name="tema" value="dorado">
+            <span class="muestra" style="--c1:#c9a961; --c2:#faf6ee"></span> Dorado
+          </label>
+          <label class="tema-opcion">
+            <input type="radio" name="tema" value="noche">
+            <span class="muestra" style="--c1:#c9a961; --c2:#14121a"></span> Noche
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Vuestra canción (opcional)</legend>
+        <label>Pega el enlace de la canción en Spotify
+          <input type="url" id="f-spotify" placeholder="https://open.spotify.com/track/...">
+        </label>
+        <p class="nota">Se usa el reproductor oficial de Spotify: legal y gratis.
+          En la app: canción → Compartir → Copiar enlace.</p>
+        <p class="nota-error" id="spotify-error" hidden>Ese enlace no parece de una canción de Spotify.</p>
+        <label class="check">
+          <input type="checkbox" id="f-melodia" checked>
+          <span>Si no pones canción, añadir una melodía suave creada para la página
+            (original, sin copyright) 🎶</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>El cierre</legend>
+        <label>Mensaje final
+          <input type="text" id="f-final" placeholder="Gracias por el mejor año de mi vida.">
+        </label>
+        <label>Firma
+          <input type="text" id="f-firma" placeholder="— Tu persona favorita">
+        </label>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="submit" class="btn-principal">💌 Generar mi enlace</button>
+        <button type="button" class="btn-secundario" id="btn-reset">Empezar de cero</button>
+      </div>
+    </form>
+
+    <div id="resultado" hidden>
+      <h2>¡Listo! Este es tu enlace</h2>
+      <div class="enlace-caja">
+        <input type="text" id="enlace" readonly>
+        <button type="button" class="btn-principal" id="btn-copiar">Copiar</button>
+      </div>
+      <p class="nota" id="enlace-aviso" hidden>⚠ El enlace ha quedado muy largo. Acorta la carta o quita fotos:
+        algunas apps recortan enlaces enormes.</p>
+      <a id="btn-ver" class="btn-secundario" target="_blank" rel="noopener">Ver mi página →</a>
+      <p class="nota">Tu borrador se guarda en este navegador por si quieres volver a editarlo.</p>
+    </div>
+  </main>
+
+  <footer class="pie">Hecho con ❤ · Sin servidor, sin registro, sin guardar tus datos.</footer>
+
+  <script src="js/codec.js"></script>
+  <script src="js/crear.js"></script>
+</body>
+</html>
